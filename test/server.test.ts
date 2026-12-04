@@ -27,6 +27,13 @@ it("thai_tax_overview returns input + result", async () => {
   expect(sc.result.tax).toBe(21_500);
 });
 
+it("opens with no numbers so the user can fill the steps in the UI", async () => {
+  const res = await client.callTool({ name: "thai_tax_overview", arguments: {} });
+  const sc = res.structuredContent as { input: { salary: number }; result: { tax: number } };
+  expect(sc.input.salary).toBe(0);
+  expect(sc.result.tax).toBe(0);
+});
+
 it("unsupported year is a tool error", async () => {
   const res = await client.callTool({ name: "thai_tax_overview", arguments: { salary: 1, year: 2500 } });
   expect(res.isError).toBe(true);

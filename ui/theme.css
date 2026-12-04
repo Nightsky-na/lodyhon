@@ -1258,6 +1258,223 @@ body::before {
 }
 
 /* ==========================================================================
+   Stepper (1 รายได้ → 2 ครอบครัว → 3 วางแผนซื้อเพิ่ม) + panels
+   One panel visible at a time keeps the in-chat iframe short. Every step
+   stays clickable: the AI may pre-fill everything and jump straight to 3.
+   ========================================================================== */
+
+.ld-stepper-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ld-sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ld-stepper-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--ld-sp-2);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--ld-sp-2);
+  border: 1px solid var(--ld-border);
+  border-radius: var(--ld-radius-md);
+  background: var(--ld-surface);
+  color: var(--ld-text-secondary);
+  font: inherit;
+  font-size: var(--ld-text-sm);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.ld-stepper-btn:hover {
+  border-color: var(--ld-teal-bright);
+}
+
+.ld-stepper-btn:focus-visible {
+  outline: 2px solid var(--ld-focus);
+  outline-offset: 2px;
+}
+
+.ld-stepper-num {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ld-surface-muted);
+  color: var(--ld-text-secondary);
+  font-size: var(--ld-text-xs);
+  font-weight: 600;
+}
+
+.ld-stepper-label {
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.ld-stepper-btn[aria-current="step"] {
+  border-color: var(--ld-teal);
+  background: var(--ld-surface-accent);
+  color: var(--ld-text);
+  font-weight: 600;
+}
+
+.ld-stepper-btn[aria-current="step"] .ld-stepper-num,
+.ld-stepper-btn[data-state="done"] .ld-stepper-num {
+  background: var(--ld-btn-bg);
+  color: var(--ld-btn-text);
+}
+
+.ld-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ld-sp-4);
+}
+
+.ld-section-title:focus {
+  outline: none;
+}
+
+.ld-section-title:focus-visible {
+  outline: 2px solid var(--ld-focus);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Form fields (income, family) — label left, control right; wraps at 360px
+   ========================================================================== */
+
+.ld-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.ld-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--ld-sp-2) var(--ld-sp-3);
+  padding: var(--ld-sp-3) var(--ld-sp-4);
+}
+
+.ld-field + .ld-field {
+  border-top: 1px solid var(--ld-border);
+}
+
+.ld-field-label {
+  flex: 1 1 160px;
+  min-width: 0;
+  font-size: var(--ld-text-base);
+  font-weight: 500;
+  color: var(--ld-text);
+}
+
+.ld-field-ctl {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--ld-sp-1);
+}
+
+.ld-field .ld-num-wrap {
+  flex: none;
+  width: 140px;
+  height: 44px;
+}
+
+.ld-field-fixed {
+  font-weight: 600;
+  color: var(--ld-text);
+}
+
+.ld-check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ld-sp-3);
+  width: 100%;
+  font-size: var(--ld-text-base);
+  font-weight: 500;
+  color: var(--ld-text);
+  cursor: pointer;
+}
+
+.ld-check-input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--ld-teal);
+  cursor: pointer;
+}
+
+.ld-count {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--ld-border-strong);
+  border-radius: var(--ld-radius-sm);
+  background: var(--ld-surface);
+}
+
+.ld-count-btn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ld-teal-text);
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ld-count-btn:hover:not(:disabled) {
+  background: var(--ld-teal-soft);
+}
+
+.ld-count-btn:focus-visible {
+  outline: 2px solid var(--ld-focus);
+  outline-offset: -2px;
+}
+
+.ld-count-btn:disabled {
+  color: var(--ld-text-muted);
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ld-count-val {
+  min-width: 52px;
+  text-align: center;
+  font-size: var(--ld-text-sm);
+  font-weight: 600;
+  color: var(--ld-text);
+}
+
+.ld-link-btn {
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--ld-teal-text);
+  font: inherit;
+  font-size: var(--ld-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.ld-link-btn:focus-visible {
+  outline: 2px solid var(--ld-focus);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
    Responsive (>= 560px, e.g. 720px chat iframe)
    ========================================================================== */
 
@@ -1295,6 +1512,7 @@ body::before {
   .ld-more-summary::before,
   .ld-drop,
   .ld-btn-secondary,
+  .ld-stepper-btn,
   .ld-btn-primary {
     transition: none;
   }

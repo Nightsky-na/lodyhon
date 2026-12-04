@@ -35,66 +35,100 @@
       </svg>
     </header>
 
+    <nav class="ld-stepper" aria-label="ขั้นตอนการวางแผน">
+      <ol class="ld-stepper-list">
+        <li><button type="button" class="ld-stepper-btn" data-step="1"><span class="ld-stepper-num" aria-hidden="true">1</span><span class="ld-stepper-label">รายได้</span></button></li>
+        <li><button type="button" class="ld-stepper-btn" data-step="2"><span class="ld-stepper-num" aria-hidden="true">2</span><span class="ld-stepper-label">ครอบครัว</span></button></li>
+        <li><button type="button" class="ld-stepper-btn" data-step="3"><span class="ld-stepper-num" aria-hidden="true">3</span><span class="ld-stepper-label">วางแผนซื้อเพิ่ม</span></button></li>
+      </ol>
+    </nav>
+
     <main class="ld-main" aria-label="แผนการลดหย่อนภาษี">
-      <section class="ld-section" aria-labelledby="sec-suggestions">
-        <div class="ld-section-head">
-          <h2 id="sec-suggestions" class="ld-section-title">ซื้ออะไรคุ้มสุด</h2>
-          <p class="ld-section-sub">เรียงตามภาษีที่ประหยัดได้ และสภาพคล่อง</p>
-        </div>
-        <ol class="ld-suggestions" id="suggestions"></ol>
-      </section>
-
-      <aside class="ld-bracket" id="bracket" aria-label="จุดตกขั้นภาษี" hidden>
-        <div class="ld-bracket-text">
-          <p class="ld-bracket-main" id="bracket-main"></p>
-          <p class="ld-bracket-sub" id="bracket-sub"></p>
-        </div>
-        <ol class="ld-steps" id="steps" aria-label="ขั้นบันไดภาษีของเงินได้สุทธิ"></ol>
-      </aside>
-
-      <section class="ld-section" aria-labelledby="sec-deductions">
-        <div class="ld-section-head">
-          <h2 id="sec-deductions" class="ld-section-title">ปรับแผนค่าลดหย่อน</h2>
-          <p class="ld-section-sub">เลื่อนแถบหรือกรอกตัวเลขเพื่อลองจำลอง</p>
-        </div>
-        <div class="ld-rows" id="rows"></div>
-        <details class="ld-more" id="more">
-          <summary class="ld-more-summary">
-            <span class="ld-more-title">ลดหย่อนอื่นๆ</span>
-            <span class="ld-more-sub ld-num-val" id="more-sub"></span>
-          </summary>
-          <div class="ld-more-body" id="more-rows"></div>
-        </details>
-      </section>
-
-      <section class="ld-section" aria-labelledby="sec-files">
-        <div class="ld-section-head">
-          <h2 id="sec-files" class="ld-section-title">โยนไฟล์ให้ AI ช่วยกรอก</h2>
-          <p class="ld-section-sub">ไฟล์ไม่ถูกอัปโหลดไปที่ไหน จนกว่าจะกดส่ง</p>
-        </div>
-        <div class="ld-card ld-drop-card">
-          <label class="ld-drop" id="drop">
-            <input type="file" class="ld-drop-input" id="file-input" multiple accept=".pdf,image/*,.csv,.txt">
-            <span class="ld-drop-main">ลากไฟล์มาวาง หรือ <span class="ld-drop-link">เลือกไฟล์</span></span>
-            <span class="ld-drop-sub">สลิปเงินเดือน (Payslip) · หนังสือรับรอง 50 ทวิ / ภ.ง.ด. · ใบเสร็จลดหย่อนอื่นๆ</span>
-            <span class="ld-drop-sub">PDF, รูปภาพ, CSV, TXT</span>
-          </label>
-          <ul class="ld-files" id="files" aria-label="ไฟล์ที่เลือก" hidden></ul>
-          <div class="ld-drop-actions">
-            <button type="button" class="ld-btn-secondary" id="send-files" disabled>ส่งไฟล์ให้ AI ช่วยกรอก</button>
-            <p class="ld-drop-hint">แนบ สลิปเงินเดือน / 50 ทวิ / ภ.ง.ด. ในแชทได้โดยตรงเช่นกัน</p>
+      <!-- Step 1: income (typed here or read from documents by the AI) -->
+      <div class="ld-panel" data-panel="1">
+        <section class="ld-section" aria-labelledby="sec-income">
+          <div class="ld-section-head">
+            <h2 id="sec-income" class="ld-section-title" tabindex="-1">รายได้ทั้งปี</h2>
+            <p class="ld-section-sub ld-num-val" id="income-total"></p>
           </div>
-          <p class="ld-drop-status" id="files-status" role="status" aria-live="polite"></p>
-        </div>
-      </section>
+          <div class="ld-card ld-form">
+            <div class="ld-field">
+              <label class="ld-field-label" for="in-salary">เงินเดือน (ต่อเดือน)<span class="ld-row-hint">ก่อนหักภาษีและประกันสังคม</span></label>
+              <div class="ld-num-wrap"><span class="ld-num-prefix" aria-hidden="true">฿</span><input id="in-salary" type="number" class="ld-num" min="0" step="1000" inputmode="numeric"></div>
+            </div>
+            <div class="ld-field">
+              <label class="ld-field-label" for="in-bonus">โบนัสทั้งปี<span class="ld-row-hint ld-num-val" id="bonus-hint">รวมเงินได้อื่นตามสัญญาจ้าง</span></label>
+              <div class="ld-num-wrap"><span class="ld-num-prefix" aria-hidden="true">฿</span><input id="in-bonus" type="number" class="ld-num" min="0" step="1000" inputmode="numeric"></div>
+            </div>
+          </div>
+        </section>
 
-      <section class="ld-section" aria-labelledby="sec-fixed">
-        <div class="ld-section-head">
-          <h2 id="sec-fixed" class="ld-section-title">ส่วนตัวและครอบครัว</h2>
-          <p class="ld-section-sub ld-num-val" id="fixed-total"></p>
-        </div>
-        <div class="ld-card"><ul class="ld-fixed-list" id="fixed"></ul></div>
-      </section>
+        <section class="ld-section" aria-labelledby="sec-files">
+          <div class="ld-section-head">
+            <h2 id="sec-files" class="ld-section-title">หรือโยนเอกสารให้ AI กรอก</h2>
+            <p class="ld-section-sub">ไฟล์ไม่ถูกส่งไปไหน จนกว่าจะกดส่ง</p>
+          </div>
+          <div class="ld-card ld-drop-card">
+            <label class="ld-drop" id="drop">
+              <input type="file" class="ld-drop-input" id="file-input" multiple accept=".pdf,image/*,.csv,.txt">
+              <span class="ld-drop-main">ลากไฟล์มาวาง หรือ <span class="ld-drop-link">เลือกไฟล์</span></span>
+              <span class="ld-drop-sub">สลิปเงินเดือน (Payslip) · หนังสือรับรอง 50 ทวิ / ภ.ง.ด. · ใบเสร็จลดหย่อนอื่นๆ</span>
+              <span class="ld-drop-sub">PDF, รูปภาพ, CSV, TXT</span>
+            </label>
+            <ul class="ld-files" id="files" aria-label="ไฟล์ที่เลือก" hidden></ul>
+            <div class="ld-drop-actions">
+              <button type="button" class="ld-btn-secondary" id="send-files" disabled>ส่งไฟล์ให้ AI ช่วยกรอก</button>
+              <p class="ld-drop-hint">แนบ สลิปเงินเดือน / 50 ทวิ / ภ.ง.ด. ในแชทได้โดยตรงเช่นกัน</p>
+            </div>
+            <p class="ld-drop-status" id="files-status" role="status" aria-live="polite"></p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Step 2: personal & family allowances -->
+      <div class="ld-panel" data-panel="2" hidden>
+        <section class="ld-section" aria-labelledby="sec-fixed">
+          <div class="ld-section-head">
+            <h2 id="sec-fixed" class="ld-section-title" tabindex="-1">ส่วนตัวและครอบครัว</h2>
+            <p class="ld-section-sub ld-num-val" id="fixed-total"></p>
+          </div>
+          <div class="ld-card ld-form" id="family"></div>
+        </section>
+      </div>
+
+      <!-- Step 3: what to buy, bracket, sliders -->
+      <div class="ld-panel" data-panel="3" hidden>
+        <section class="ld-section" aria-labelledby="sec-suggestions">
+          <div class="ld-section-head">
+            <h2 id="sec-suggestions" class="ld-section-title" tabindex="-1">ซื้ออะไรคุ้มสุด</h2>
+            <p class="ld-section-sub">เรียงตามภาษีที่ประหยัดได้ และสภาพคล่อง</p>
+          </div>
+          <ol class="ld-suggestions" id="suggestions"></ol>
+        </section>
+
+        <aside class="ld-bracket" id="bracket" aria-label="จุดตกขั้นภาษี" hidden>
+          <div class="ld-bracket-text">
+            <p class="ld-bracket-main" id="bracket-main"></p>
+            <p class="ld-bracket-sub" id="bracket-sub"></p>
+          </div>
+          <ol class="ld-steps" id="steps" aria-label="ขั้นบันไดภาษีของเงินได้สุทธิ"></ol>
+        </aside>
+
+        <section class="ld-section" aria-labelledby="sec-deductions">
+          <div class="ld-section-head">
+            <h2 id="sec-deductions" class="ld-section-title">ปรับแผนค่าลดหย่อน</h2>
+            <p class="ld-section-sub">เลื่อนแถบหรือกรอกตัวเลขเพื่อลองจำลอง</p>
+          </div>
+          <div class="ld-rows" id="rows"></div>
+          <details class="ld-more" id="more">
+            <summary class="ld-more-summary">
+              <span class="ld-more-title">ลดหย่อนอื่นๆ</span>
+              <span class="ld-more-sub ld-num-val" id="more-sub"></span>
+            </summary>
+            <div class="ld-more-body" id="more-rows"></div>
+          </details>
+        </section>
+      </div>
     </main>
 
     <footer class="ld-footer">
@@ -102,7 +136,8 @@
         <span class="ld-footer-label">ภาษีที่ต้องจ่ายหลังปรับแผน</span>
         <span class="ld-footer-tax ld-num-val" id="footer-tax">–</span>
       </div>
-      <button type="button" class="ld-btn-primary" id="send">ส่งแผนนี้ให้ AI</button>
+      <button type="button" class="ld-btn-primary" id="next">ถัดไป</button>
+      <button type="button" class="ld-btn-primary" id="send" hidden>ส่งแผนนี้ให้ AI</button>
     </footer>
   </div>
   <script type="module" src="./app.ts"></script>

@@ -25,7 +25,7 @@ const UI_FILE = HERE.endsWith(path.join("dist", "src"))
 const ids = RULES[DEFAULT_YEAR].deductions.map((d) => d.id) as [string, ...string[]];
 
 export const overviewInput = z.object({
-  salary: z.number().nonnegative().describe("เงินเดือนรวมทั้งปี (บาท)"),
+  salary: z.number().nonnegative().default(0).describe("เงินเดือนรวมทั้งปี (บาท) = เงินเดือนต่อเดือน × 12; 0 ถ้ายังไม่รู้"),
   bonus: z.number().nonnegative().default(0).describe("โบนัสรวมทั้งปี (บาท)"),
   deductions: z
     .partialRecord(z.enum(ids), z.number().nonnegative())
@@ -56,7 +56,8 @@ export function createServer(): McpServer {
         "ประกันสังคม, กองทุนสำรองเลี้ยงชีพ, บริจาค, ดอกเบี้ยบ้าน, or asks how much tax they owe or what else they can deduct. " +
         "It has the official 2569 brackets and caps built in (with rd.go.th sources) and returns tax owed, remaining room in every deduction, " +
         "what to buy first, the next-bracket drop, and opens an interactive planner the user can adjust. " +
-        "salary is the ANNUAL salary (monthly × 12); bonus is the annual bonus. If the user gives only some deductions, call with what you know.",
+        "salary is the ANNUAL salary (monthly × 12); bonus is the annual bonus. Call with whatever you know: " +
+        "if the user has not given any numbers yet, call with {} and the planner opens on a step-by-step form (income → family → what to buy) for them to fill in.",
       inputSchema: overviewInput,
       _meta: { ui: { resourceUri: UI_URI } },
     },

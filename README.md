@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/node-%3E%3D20-149196" alt="Node.js >= 20">
   <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/MCP-Apps-0b7278" alt="MCP Apps"></a>
   <img src="https://img.shields.io/badge/TypeScript-5.9-3178c6" alt="TypeScript">
-  <img src="https://img.shields.io/badge/tests-21%20passing-0e7c5a" alt="21 tests passing">
+  <img src="https://img.shields.io/badge/tests-22%20passing-0e7c5a" alt="22 tests passing">
   <img src="https://img.shields.io/badge/tax%20year-2569%20(2026)-0f2744" alt="Tax Year 2569">
 </p>
 

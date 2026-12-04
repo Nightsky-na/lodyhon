@@ -181,12 +181,143 @@ function renderMoreSummary(r: TaxResult): void {
   byId("more-sub").textContent = used ? `ใช้แล้ว ${baht(used)}` : `${more.length} รายการ · บริจาค ศิลปะ โซลาร์ ฯลฯ`;
 }
 
-function renderFixed(r: TaxResult): void {
-  const items = [{ label: "ส่วนตัว", claimed: r.personalAllowance }, ...r.deductions.filter((d) => FIXED.has(d.id))];
-  byId("fixed").innerHTML = items
-    .map((d) => `<li class="ld-fixed-item"${d.claimed ? "" : ' data-state="empty"'}><span class="ld-fixed-label">${d.label}</span><span class="ld-fixed-val ld-num-val">${baht(d.claimed)}</span></li>`)
-    .join("");
-  byId("fixed-total").textContent = `รวม ${baht(items.reduce((s, d) => s + d.claimed, 0))}`;
+/* ---------- Step 2: editable personal & family allowances ---------- */
+
+type FamilyField = { id: string; kind: "check" | "count" | "baht"; unit?: number; label: string; hint: string; max?: number };
+
+const FAMILY: FamilyField[] = [
+  { id: "spouse", kind: "check", unit: 60_000, label: "คู่สมรสไม่มีเงินได้", hint: "ลดหย่อน ฿60,000" },
+  { id: "children", kind: "baht", label: "บุตร", hint: "คนละ ฿30,000 · คนที่ 2 ขึ้นไปที่เกิดปี 2561+ คนละ ฿60,000" },
+  { id: "parents", kind: "count", unit: 30_000, max: 4, label: "บิดามารดา (ของเราและคู่สมรส)", hint: "คนละ ฿30,000 · อายุ 60+ เงินได้ไม่เกิน ฿30,000/ปี" },
+  { id: "disabled_dependant", kind: "count", unit: 60_000, max: 9, label: "อุปการะผู้พิการ / ทุพพลภาพ", hint: "คนละ ฿60,000" },
+  { id: "pregnancy", kind: "baht", label: "ฝากครรภ์และคลอดบุตร", hint: "ตามจ่ายจริง สูงสุด ฿60,000" },
+  { id: "social_security", kind: "baht", label: "ประกันสังคม", hint: "5% ของค่าจ้างสูงสุด ฿17,500/เดือน · ไม่เกิน ฿10,500" },
+];
+
+/** Social security from monthly salary: 5% of wage capped at 17,500 (2569). */
+const ssFromSalary = () => Math.round(Math.min(input.salary / 12, 17_500) * 0.05 * 12);
+
+function familyHtml(f: FamilyField): string {
+  const hint = `<span class="ld-row-hint">${f.hint}</span>`;
+  if (f.kind === "check")
+    return `<div class="ld-field" data-id="${f.id}"><label class="ld-check"><input type="checkbox" class="ld-check-input"><span>${f.label}${hint}</span></label></div>`;
+  if (f.kind === "count")
+    return `<div class="ld-field" data-id="${f.id}"><span class="ld-field-label" id="lbl-${f.id}">${f.label}${hint}</span>
+  <div class="ld-count" role="group" aria-labelledby="lbl-${f.id}">
+    <button type="button" class="ld-count-btn" data-delta="-1" aria-label="ลด ${f.label}">−</button>
+    <output class="ld-count-val ld-num-val" aria-live="polite"></output>
+    <button type="button" class="ld-count-btn" data-delta="1" aria-label="เพิ่ม ${f.label}">+</button>
+  </div></div>`;
+  return `<div class="ld-field" data-id="${f.id}"><label class="ld-field-label" for="fam-${f.id}">${f.label}${hint}</label>
+  <div class="ld-field-ctl">
+    <div class="ld-num-wrap"><span class="ld-num-prefix" aria-hidden="true">฿</span><input id="fam-${f.id}" type="number" class="ld-num" min="0" step="500" inputmode="numeric"></div>
+    ${f.id === "social_security" ? `<button type="button" class="ld-link-btn ld-num-val" id="ss-fill" hidden></button>` : ""}
+  </div></div>`;
+}
+
+function setDeduction(id: string, value: number): void {
+  input = { ...input, deductions: { ...input.deductions, [id]: Math.max(0, value) } };
+  render();
+}
+
+function buildFamily(): void {
+  const el = byId("family");
+  el.innerHTML =
+    `<div class="ld-field"><span class="ld-field-label">ส่วนตัว<span class="ld-row-hint">ได้ทุกคนอัตโนมัติ</span></span><span class="ld-field-fixed ld-num-val">${baht(rules.personal)}</span></div>` +
+    FAMILY.map(familyHtml).join("");
+  el.addEventListener("input", (e) => {
+    const t = e.target as HTMLInputElement;
+    const id = t.closest<HTMLElement>(".ld-field")?.dataset.id;
+    if (!id) return;
+    const f = FAMILY.find((x) => x.id === id)!;
+    setDeduction(id, f.kind === "check" ? (t.checked ? f.unit! : 0) : Number(t.value) || 0);
+  });
+  el.addEventListener("click", (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("button");
+    if (!btn) return;
+    if (btn.id === "ss-fill") return setDeduction("social_security", ssFromSalary());
+    const id = btn.closest<HTMLElement>(".ld-field")?.dataset.id;
+    const f = FAMILY.find((x) => x.id === id);
+    if (!f?.unit || !btn.dataset.delta) return;
+    const n = Math.round((input.deductions?.[f.id] ?? 0) / f.unit) + Number(btn.dataset.delta);
+    setDeduction(f.id, Math.min(f.max ?? 9, Math.max(0, n)) * f.unit);
+  });
+}
+
+function renderFamily(r: TaxResult): void {
+  for (const f of FAMILY) {
+    const field = document.querySelector<HTMLElement>(`#family .ld-field[data-id="${f.id}"]`)!;
+    const v = input.deductions?.[f.id] ?? 0;
+    if (f.kind === "check") field.querySelector<HTMLInputElement>("input")!.checked = v > 0;
+    else if (f.kind === "count") {
+      const n = Math.round(v / f.unit!);
+      field.querySelector("output")!.textContent = `${n} คน`;
+      field.querySelector<HTMLButtonElement>('[data-delta="-1"]')!.disabled = n <= 0;
+      field.querySelector<HTMLButtonElement>('[data-delta="1"]')!.disabled = n >= (f.max ?? 9);
+    } else {
+      const num = field.querySelector<HTMLInputElement>("input")!;
+      if (document.activeElement !== num) num.value = v ? String(v) : "";
+    }
+  }
+  const ss = byId<HTMLButtonElement>("ss-fill");
+  const want = ssFromSalary();
+  ss.hidden = !want || want === (input.deductions?.social_security ?? 0);
+  ss.textContent = `ใช้ ${baht(want)} ตามเงินเดือน`;
+  const total = r.personalAllowance + r.deductions.filter((d) => FIXED.has(d.id)).reduce((s, d) => s + d.claimed, 0);
+  byId("fixed-total").textContent = `รวม ${baht(total)}`;
+}
+
+/* ---------- Step 1: income ---------- */
+
+function wireIncome(): void {
+  const salary = byId<HTMLInputElement>("in-salary");
+  const bonus = byId<HTMLInputElement>("in-bonus");
+  salary.addEventListener("input", () => {
+    input = { ...input, salary: Math.max(0, Number(salary.value) || 0) * 12 };
+    render();
+  });
+  bonus.addEventListener("input", () => {
+    input = { ...input, bonus: Math.max(0, Number(bonus.value) || 0) };
+    render();
+  });
+}
+
+function renderIncome(r: TaxResult): void {
+  const salary = byId<HTMLInputElement>("in-salary");
+  const bonus = byId<HTMLInputElement>("in-bonus");
+  const monthly = Math.round((input.salary / 12) * 100) / 100;
+  if (document.activeElement !== salary) salary.value = monthly ? String(monthly) : "";
+  if (document.activeElement !== bonus) bonus.value = input.bonus ? String(input.bonus) : "";
+  byId("bonus-hint").textContent = input.bonus && monthly ? `≈ ${+(input.bonus / monthly).toFixed(1)} เดือน` : "รวมเงินได้อื่นตามสัญญาจ้าง";
+  byId("income-total").textContent = `รวม ${baht(r.grossIncome)}`;
+}
+
+/* ---------- Stepper ---------- */
+
+const STEP_NEXT = ["", "ถัดไป: ครอบครัว", "ถัดไป: วางแผนซื้อเพิ่ม"];
+let step = 1;
+
+function goTo(n: number, focus = true): void {
+  step = n;
+  document.querySelectorAll<HTMLElement>(".ld-panel").forEach((p) => (p.hidden = p.dataset.panel !== String(n)));
+  document.querySelectorAll<HTMLButtonElement>(".ld-stepper-btn").forEach((b) => {
+    const s = Number(b.dataset.step);
+    if (s === n) b.setAttribute("aria-current", "step");
+    else b.removeAttribute("aria-current");
+    b.dataset.state = s < n ? "done" : s === n ? "current" : "";
+  });
+  byId("next").hidden = n === 3;
+  byId("next").textContent = STEP_NEXT[n] ?? "";
+  byId("send").hidden = n !== 3;
+  if (focus) {
+    document.querySelector<HTMLElement>(`.ld-panel[data-panel="${n}"] h2[tabindex]`)?.focus();
+    window.scrollTo({ top: 0 });
+  }
+}
+
+function wireStepper(): void {
+  document.querySelectorAll<HTMLButtonElement>(".ld-stepper-btn").forEach((b) => b.addEventListener("click", () => goTo(Number(b.dataset.step))));
+  byId("next").addEventListener("click", () => goTo(Math.min(3, step + 1)));
 }
 
 function render(): void {
@@ -203,7 +334,8 @@ function render(): void {
   renderGroups(r);
   r.deductions.filter((d) => !FIXED.has(d.id)).forEach(renderRow);
   renderMoreSummary(r);
-  renderFixed(r);
+  renderFamily(r);
+  renderIncome(r);
   document.querySelector(".ld-app")!.setAttribute("data-state", "ready");
 }
 
@@ -364,7 +496,8 @@ const app = new App({ name: "lodyhon", version: "0.1.0" });
 app.ontoolresult = (res) => {
   const sc = res.structuredContent as { input?: TaxInput } | undefined;
   if (!sc?.input) return;
-  input = sc.input;
+  input = { bonus: 0, deductions: {}, ...sc.input };
+  goTo(input.salary > 0 ? 3 : 1, false);
   if ([...MORE].some((id) => (input.deductions?.[id] ?? 0) > 0)) byId<HTMLDetailsElement>("more").open = true;
   render();
 };
@@ -375,7 +508,12 @@ const sendPlan = byId<HTMLButtonElement>("send");
 sendPlan.addEventListener("click", () => sendToAI("ช่วยดูแผนลดหย่อนที่ฉันปรับในหน้าจอหน่อย", sendPlan, "ส่งแผนนี้ให้ AI"));
 
 build();
+buildFamily();
+wireIncome();
+wireStepper();
 wireFiles();
+goTo(1, false);
+render();
 app.connect().then(() => {
   const ctx = app.getHostContext();
   if (ctx) applyContext(ctx);
