@@ -108,7 +108,7 @@ The assistant calls `thai_tax_overview`, summarizes your tax position and top op
 
 | Tool | Description | Inputs | Output |
 |---|---|---|---|
-| `thai_tax_overview` | Computes 40(1) tax owed, effective/marginal rates, remaining room per deduction, bracket drop distance, and ranked suggestions; opens `ui://lodyhon/planner`. | `salary` *(required, number ≥ 0)*, `bonus` *(number ≥ 0, default `0`)*, `deductions` *(partial map of deduction ID → baht ≥ 0, default `{}`)*, `year` *(integer, default `2569`)* | Thai text summary + `structuredContent: { input, result }` + `_meta.ui.resourceUri` |
+| `thai_tax_overview` | Computes 40(1) tax owed, effective/marginal rates, remaining room per deduction, bracket drop distance, and ranked suggestions; opens `ui://lodyhon/planner`. | `salary` *(annual, number ≥ 0, default `0` — call with `{}` to open a blank planner)*, `bonus` *(number ≥ 0, default `0`)*, `deductions` *(partial map of deduction ID → baht ≥ 0, default `{}`)*, `year` *(integer, default `2569`)* | Thai text summary + `structuredContent: { input, result }` + `_meta.ui.resourceUri` |
 | `thai_tax_deduction_rules` | Returns every supported deduction for the tax year with fixed caps, percentage caps, shared groups, lock-up periods, notes, and official source URLs. | `year` *(integer, default `2569`)* | Readable Thai rule list + full `TaxRules` object in `structuredContent` |
 
 Negative values and unknown deduction IDs are rejected by Zod with clear validation errors. Amounts above a legal cap are not rejected — they are clamped to the legal ceiling and flagged with `capped: true` as a warning in both the summary and UI.
@@ -119,7 +119,20 @@ Negative values and unknown deduction IDs are rejected by Zod with clear validat
 
 Rendered via MCP resource `ui://lodyhon/planner` (`dist/ui/app.html`):
 
-<!-- TODO: screenshot -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Nightsky-na/lodyhon/main/assets/screenshots/planner-wide.png" alt="lodyhon planner at 720px: tax owed, step bar, ranked suggestions, bracket step chart and deduction sliders" width="720">
+</p>
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="https://raw.githubusercontent.com/Nightsky-na/lodyhon/main/assets/screenshots/step-income.png" alt="Step 1: monthly salary, bonus and document drop" width="260"><br><sub><b>① รายได้</b> · income + document drop</sub></td>
+    <td align="center" width="33%"><img src="https://raw.githubusercontent.com/Nightsky-na/lodyhon/main/assets/screenshots/step-family.png" alt="Step 2: spouse, children, parents, social security" width="260"><br><sub><b>② ครอบครัว</b> · family allowances</sub></td>
+    <td align="center" width="33%"><img src="https://raw.githubusercontent.com/Nightsky-na/lodyhon/main/assets/screenshots/planner-dark.png" alt="Step 3 in dark theme: what to buy first and the bracket chart" width="260"><br><sub><b>③ วางแผนซื้อเพิ่ม</b> · dark theme</sub></td>
+  </tr>
+</table>
+
+- **Step-by-step flow (`รายได้ → ครอบครัว → วางแผนซื้อเพิ่ม`):** One panel at a time keeps the in-chat frame short. Opens on step 3 when the AI already knows your salary, or on step 1 with an empty form so you can type numbers yourself instead of putting everything in one chat message.
+- **Editable income & family:** Monthly salary and bonus (`≈ N เดือน`), spouse checkbox, parent / disabled-dependant counters, and one-tap social security from salary (5% of wage ≤ ฿17,500/month).
 
 - **Hero summary:** Estimated tax owed, effective rate, marginal bracket, net taxable income, and days remaining until 31 December 2026.
 - **Ranked suggestions (`ซื้ออะไรคุ้มสุด`):** Top 4 unfilled purchasable deductions showing maximum tax saved, asset vs. expense tags, remaining room, and lock-up period.
