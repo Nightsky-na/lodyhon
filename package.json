@@ -4,17 +4,40 @@
   "description": "ลดหย่อนภาษีไทย: MCP app showing remaining deduction room for Thai personal income tax",
   "type": "module",
   "license": "MIT",
-  "engines": { "node": ">=20" },
-  "bin": { "lodyhon-mcp": "dist/src/main.js" },
-  "files": ["dist"],
-  "keywords": ["thai-tax", "thailand", "ลดหย่อนภาษี", "personal-income-tax", "mcp", "mcp-apps"],
+  "author": "Kontawat Wisetpaitoon",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Nightsky-na/lodyhon.git"
+  },
+  "homepage": "https://github.com/Nightsky-na/lodyhon#readme",
+  "bugs": {
+    "url": "https://github.com/Nightsky-na/lodyhon/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "lodyhon-mcp": "dist/src/main.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "thai-tax",
+    "thailand",
+    "ลดหย่อนภาษี",
+    "personal-income-tax",
+    "mcp",
+    "mcp-apps"
+  ],
   "scripts": {
     "build:ui": "vite build",
     "build:server": "tsc -p tsconfig.server.json",
     "build": "npm run build:ui && npm run build:server",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "start": "node dist/src/main.js"
+    "start": "node dist/src/main.js",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
   "dependencies": {
     "@modelcontextprotocol/client": "^2.4.0",

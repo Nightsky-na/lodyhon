@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="lodyhon — Thai tax deduction planner, inside your AI chat" width="840">
+  <img src="https://raw.githubusercontent.com/Nightsky-na/lodyhon/main/assets/banner.svg" alt="lodyhon — Thai tax deduction planner, inside your AI chat" width="840">
 </p>
 
 <p align="center">
@@ -20,8 +20,8 @@
   <a href="#quick-start">Quick start</a> &nbsp;|&nbsp;
   <a href="#tools">Tools</a> &nbsp;|&nbsp;
   <a href="#how-it-works">How it works</a> &nbsp;|&nbsp;
-  <a href="docs/tax-rules-2569.md">Docs</a> &nbsp;|&nbsp;
-  <a href="CONTRIBUTING.md">Contributing</a>
+  <a href="https://github.com/Nightsky-na/lodyhon/blob/main/docs/tax-rules-2569.md">Docs</a> &nbsp;|&nbsp;
+  <a href="https://github.com/Nightsky-na/lodyhon/blob/main/CONTRIBUTING.md">Contributing</a>
 </p>
 
 ---
@@ -161,7 +161,7 @@ Automatic 40(1) deductions applied before itemized deductions:
 
 > **Not in 2569:** **SSF** (ended after tax year 2567) and **Easy E-Receipt** (not renewed for 2569) are intentionally excluded. Proposed flood-repair deductions are also excluded until enacted into law.
 
-For full tax brackets, formulas, and official source links for every entry, see [`docs/tax-rules-2569.md`](docs/tax-rules-2569.md).
+For full tax brackets, formulas, and official source links for every entry, see [`docs/tax-rules-2569.md`](https://github.com/Nightsky-na/lodyhon/blob/main/docs/tax-rules-2569.md).
 
 ---
 
@@ -183,7 +183,7 @@ flowchart LR
 4. Dragging sliders or editing numbers calls the exact same `compute()` locally inside the iframe.
 5. Clicking **ส่งแผนนี้ให้ AI** sends the adjusted plan (and any dropped documents) back to the model so you can keep iterating.
 
-See [`docs/architecture.md`](docs/architecture.md) for engine details, shared-cap allocation, donation ordering, and UI-to-host messaging.
+See [`docs/architecture.md`](https://github.com/Nightsky-na/lodyhon/blob/main/docs/architecture.md) for engine details, shared-cap allocation, donation ordering, and UI-to-host messaging.
 
 ---
 
@@ -253,7 +253,7 @@ v1 focuses on **salaried income 40(1)** for **tax year 2569** over **stdio**. Pl
 
 Contributions are welcome — especially rule updates backed by official `rd.go.th` / Royal Gazette citations, engine edge-case tests, and UI refinements.
 
-- Read [`CONTRIBUTING.md`](CONTRIBUTING.md) for local setup, adding tax rules with sources, and commit conventions.
+- Read [`CONTRIBUTING.md`](https://github.com/Nightsky-na/lodyhon/blob/main/CONTRIBUTING.md) for local setup, adding tax rules with sources, and commit conventions.
 - Participation is governed by our [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 - To report a security issue privately, see [`SECURITY.md`](SECURITY.md).
 
@@ -267,4 +267,4 @@ All figures produced by `lodyhon` are **estimates for planning purposes only** a
 
 ## License
 
-Released under the [MIT License](LICENSE). Copyright © 2026 Kontawat Wisetpaitoon.
+Released under the [MIT License](https://github.com/Nightsky-na/lodyhon/blob/main/LICENSE). Copyright © 2026 Kontawat Wisetpaitoon.
