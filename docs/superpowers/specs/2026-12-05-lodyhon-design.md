@@ -46,7 +46,7 @@ TypeScript, one calculation engine shared by server and UI.
 
 ```
 lodyhon/
-├─ rules/2569.json     brackets + deduction caps; every entry has a `source` URL (rd.go.th)
+├─ src/rules/2569.ts   brackets + deduction caps (typed data); every entry has a `source` URL
 ├─ src/engine.ts       pure: compute(input, rules, today) → Result. No I/O.
 ├─ src/server.ts       MCP server (stdio), registers 2 tools + 1 UI resource
 ├─ ui/app.html         MCP App, built to a single inlined file with Vite; imports engine.ts
@@ -71,17 +71,22 @@ Dependencies: `@modelcontextprotocol/sdk`, `@modelcontextprotocol/ext-apps`, `zo
 - `deadline`: `{ daysLeft }` to 31 Dec of the tax year, plus a fixed note that fund cut-offs
   are earlier and set by each AMC (no hardcoded AMC dates).
 
-Shared caps are modelled explicitly in rules (e.g. retirement group SSF/RMF/PVD/pension
+Shared caps are modelled explicitly in rules (e.g. retirement group RMF/PVD/pension
 insurance combined cap; life + health insurance combined cap). Caps that depend on income
 (e.g. "30% of income") are expressed as `{ pct, max }`. Donations are capped at a percentage of
 net income after other deductions, with education/hospital donations counted double.
 
-### Rules data (rules/2569.json)
+### Rules data (src/rules/2569.ts)
 
-Deductions in v1: personal, spouse (no income), children, parents, disabled dependant,
-pregnancy/birth, social security, life insurance, health insurance, parents' health insurance,
-pension insurance, PVD/กบข., RMF, SSF, ThaiESG, home loan interest, donations (general /
-education ×2), plus any 2569 stimulus deduction (e.g. Easy E-Receipt) if enacted.
+Deductions in v1 (researched 2026-12-05): personal 60,000 (automatic), spouse, children,
+parents, disabled dependant, pregnancy/birth, social security (max 10,500 in 2569), life
+insurance, health insurance, parents' health insurance, ThaiESG (30%, max 300,000, includes
+ThaiESGX new money, outside the retirement cap, 5-year lock), pension insurance, PVD/กบข.,
+RMF, home loan interest, political party, art purchases, solar rooftop, donations (general /
+education ×2, e-Donation required).
+
+Not in 2569: SSF (ended after 2567), Easy E-Receipt (not renewed). Flood-repair deductions
+are Cabinet-approved but not yet law: excluded until published.
 
 Every cap value is taken from rd.go.th (or the Royal Gazette for new measures) during
 implementation, with the URL stored in the entry's `source`. Nothing is filled from memory.
