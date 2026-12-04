@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ลดหย่อน — วางแผนลดหย่อนภาษี 2569</title>
+  <link rel="stylesheet" href="./theme.css">
+  <style>
+    /* Mockup-only preview bar; not part of the production MCP App */
+    .ld-preview-bar {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 8px 12px 0;
+      display: flex;
+      justify-content: flex-end;
+    }
+    @media (min-width: 560px) {
+      .ld-preview-bar { padding: 10px 20px 0; }
+    }
+    .ld-preview-toggle {
+      border: 1px solid var(--ld-border-strong);
+      border-radius: var(--ld-radius-pill);
+      background: var(--ld-surface);
+      color: var(--ld-text-secondary);
+      font-family: inherit;
+      font-size: var(--ld-text-xs);
+      font-weight: 500;
+      padding: 3px 10px;
+      cursor: pointer;
+    }
+    .ld-preview-toggle:focus-visible {
+      outline: 2px solid var(--ld-focus);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="ld-preview-bar" data-preview-only>
+    <button type="button" class="ld-preview-toggle" aria-pressed="false">
+      สลับธีมมืด
+    </button>
+  </div>
+
+  <div class="ld-app" data-state="ready">
+    <!-- Hero Header -->
+    <header class="ld-hero">
+      <div class="ld-hero-top">
+        <span class="ld-brand">
+          <span>ลดหย่อน</span>
+          <span class="ld-brand-year">2569 · 40(1)</span>
+        </span>
+        <span class="ld-chip--deadline">เหลือ 26 วันถึง 31 ธ.ค.</span>
+      </div>
+
+      <div class="ld-hero-main">
+        <div>
+          <p class="ld-hero-label">ภาษีที่ต้องจ่าย (ประมาณการ)</p>
+          <p class="ld-hero-amount ld-num-val" aria-live="polite" aria-atomic="true">฿41,150</p>
+        </div>
+
+        <div class="ld-hero-metrics">
+          <div class="ld-metric">
+            <span class="ld-metric-label">อัตราภาษีเฉลี่ย</span>
+            <span class="ld-metric-value ld-num-val">3.43%</span>
+          </div>
+          <div class="ld-metric">
+            <span class="ld-metric-label">ฐานภาษีสูงสุด</span>
+            <span class="ld-metric-value ld-num-val">15%</span>
+          </div>
+          <div class="ld-metric">
+            <span class="ld-metric-label">เงินได้สุทธิ</span>
+            <span class="ld-metric-value ld-num-val">฿591,000</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ld-hero-foot">
+        <p>วันตัดรอบซื้อกองทุนแต่ละ บลจ. อาจเร็วกว่า 31 ธ.ค.</p>
+        <p>
+          ตัวเลขเป็นการประมาณการเบื้องต้น ไม่ใช่คำแนะนำทางภาษี · อ้างอิงเกณฑ์จาก
+          <a href="https://www.rd.go.th" target="_blank" rel="noopener noreferrer">กรมสรรพากร (rd.go.th)</a>
+        </p>
+      </div>
+
+      <!-- Subtle torn-paper bottom edge -->
+      <svg class="ld-hero-edge" viewBox="0 0 720 12" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,12 L0,5 L18,9 L39,4 L61,8 L84,3 L109,9 L132,5 L158,10 L185,4 L212,8 L238,3 L265,9 L292,5 L320,9 L348,4 L375,8 L404,3 L431,9 L459,5 L487,10 L515,4 L544,8 L571,3 L598,9 L626,5 L654,9 L681,4 L703,8 L720,5 L720,12 Z" />
+      </svg>
+    </header>
+
+    <main class="ld-main" aria-label="แผนการลดหย่อนภาษี">
+      <!-- Ranked Suggestions -->
+      <section class="ld-section" aria-labelledby="sec-suggestions">
+        <div class="ld-section-head">
+          <h2 id="sec-suggestions" class="ld-section-title">ซื้ออะไรคุ้มสุด</h2>
+          <p class="ld-section-sub">เรียงตามภาษีที่ประหยัดได้ และสภาพคล่อง</p>
+        </div>
+
+        <ol class="ld-suggestions">
+          <li class="ld-suggestion">
+            <div class="ld-suggestion-head">
+              <div class="ld-suggestion-id">
+                <span class="ld-rank ld-num-val">1</span>
+                <h3 class="ld-suggestion-name">RMF</h3>
+              </div>
+              <div class="ld-suggestion-save">
+                <span class="ld-suggestion-save-label">ประหยัดสูงสุด</span>
+                <span class="ld-suggestion-save-val ld-num-val">฿34,600</span>
+              </div>
+            </div>
+            <div class="ld-suggestion-tags">
+              <span class="ld-pill ld-pill--asset">กองทุน · เงินยังเป็นของเรา</span>
+              <span class="ld-pill ld-pill--lock">ถือถึงอายุ 55 ปี</span>
+            </div>
+          </li>
+
+          <li class="ld-suggestion">
+            <div class="ld-suggestion-head">
+              <div class="ld-suggestion-id">
+                <span class="ld-rank ld-num-val">2</span>
+                <h3 class="ld-suggestion-name">ThaiESG</h3>
+              </div>
+              <div class="ld-suggestion-save">
+                <span class="ld-suggestion-save-label">ประหยัดสูงสุด</span>
+                <span class="ld-suggestion-save-val ld-num-val">฿26,550</span>
+              </div>
+            </div>
+            <div class="ld-suggestion-tags">
+              <span class="ld-pill ld-pill--asset">กองทุน · เงินยังเป็นของเรา</span>
+              <span class="ld-pill ld-pill--lock">ถือครอง 5 ปี</span>
+            </div>
+          </li>
+
+          <li class="ld-suggestion">
+            <div class="ld-suggestion-head">
+              <div class="ld-suggestion-id">
+                <span class="ld-rank ld-num-val">3</span>
+                <h3 class="ld-suggestion-name">ประกันชีวิตแบบบำนาญ</h3>
+              </div>
+              <div class="ld-suggestion-save">
+                <span class="ld-suggestion-save-label">ประหยัดสูงสุด</span>
+                <span class="ld-suggestion-save-val ld-num-val">฿24,550</span>
+              </div>
+            </div>
+            <div class="ld-suggestion-tags">
+              <span class="ld-pill ld-pill--expense">ประกัน · ค่าใช้จ่ายบางส่วน</span>
+              <span class="ld-pill ld-pill--lock">รับเงินอายุ 55 ปี</span>
+            </div>
+          </li>
+
+          <li class="ld-suggestion">
+            <div class="ld-suggestion-head">
+              <div class="ld-suggestion-id">
+                <span class="ld-rank ld-num-val">4</span>
+                <h3 class="ld-suggestion-name">ประกันชีวิตทั่วไป</h3>
+              </div>
+              <div class="ld-suggestion-save">
+                <span class="ld-suggestion-save-label">ประหยัดสูงสุด</span>
+                <span class="ld-suggestion-save-val ld-num-val">฿1,500</span>
+              </div>
+            </div>
+            <div class="ld-suggestion-tags">
+              <span class="ld-pill ld-pill--expense">ประกัน · ค่าใช้จ่ายบางส่วน</span>
+              <span class="ld-pill ld-pill--lock">กรมธรรม์ ≥ 10 ปี</span>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Bracket Drop Marker -->
+      <aside class="ld-bracket" aria-label="จุดตกขั้นภาษี">
+        <p class="ld-bracket-main">
+          ลดอีก <span class="ld-bracket-amount ld-num-val">฿91,000</span> ตกขั้นภาษี
+        </p>
+        <p class="ld-bracket-sub">จากขั้น 15% เหลือ 10% · หลังจุดนี้ทุกบาทประหยัดน้อยลง</p>
+      </aside>
+
+      <!-- Interactive Deductions -->
+      <section class="ld-section" aria-labelledby="sec-deductions">
+        <div class="ld-section-head">
+          <h2 id="sec-deductions" class="ld-section-title">ปรับแผนค่าลดหย่อน</h2>
+          <p class="ld-section-sub">เลื่อนแถบหรือกรอกตัวเลขเพื่อลองจำลอง</p>
+        </div>
+
+        <!-- Shared-cap Group: Retirement -->
+        <div class="ld-card ld-group" data-group="retirement">
+          <div class="ld-group-head">
+            <div class="ld-group-title-row">
+              <h3 class="ld-group-title">กลุ่มเกษียณ</h3>
+              <span class="ld-group-cap ld-num-val">รวมไม่เกิน ฿500,000</span>
+            </div>
+            <div class="ld-bar" aria-hidden="true">
+              <div class="ld-bar-fill" style="--pct: 22%"></div>
+            </div>
+            <div class="ld-bar-meta ld-num-val">
+              <span>ใช้แล้ว ฿110,000 / ฿500,000</span>
+              <span>เหลือในกลุ่ม ฿390,000</span>
+            </div>
+          </div>
+
+          <div class="ld-group-rows">
+            <!-- Row: PVD -->
+            <div class="ld-row" data-id="pvd" data-cap="180000">
+              <div class="ld-row-head">
+                <label class="ld-row-label" for="num-pvd">
+                  PVD / กบข.
+                  <span class="ld-row-hint">กองทุนสำรองเลี้ยงชีพ (เพดาน 15% ของเงินได้)</span>
+                </label>
+                <span class="ld-row-remaining ld-num-val">เหลือ ฿120,000</span>
+              </div>
+              <div class="ld-bar" aria-hidden="true">
+                <div class="ld-bar-fill" style="--pct: 33.3%"></div>
+              </div>
+              <div class="ld-bar-meta ld-num-val">
+                <span>฿60,000 / ฿180,000</span>
+                <span>33%</span>
+              </div>
+              <div class="ld-controls">
+                <input
+                  type="range"
+                  class="ld-slider"
+                  min="0"
+                  max="180000"
+                  step="1000"
+                  value="60000"
+                  style="--pct: 33.3%"
+                  aria-label="ปรับยอด PVD / กบข. (บาท)"
+                >
+                <div class="ld-num-wrap">
+                  <span class="ld-num-prefix" aria-hidden="true">฿</span>
+                  <input id="num-pvd" type="number" class="ld-num" min="0" step="1000" value="60000" inputmode="numeric">
+                </div>
+              </div>
+            </div>
+
+            <!-- Row: RMF -->
+            <div class="ld-row" data-id="rmf" data-cap="360000">
+              <div class="ld-row-head">
+                <label class="ld-row-label" for="num-rmf">
+                  RMF
+                  <span class="ld-row-hint">กองทุนรวมเพื่อการเลี้ยงชีพ (ไม่เกิน 30% ของเงินได้)</span>
+                </label>
+                <span class="ld-row-remaining ld-num-val">เหลือ ฿310,000</span>
+              </div>
+              <div class="ld-bar" aria-hidden="true">
+                <div class="ld-bar-fill" style="--pct: 13.9%"></div>
+              </div>
+              <div class="ld-bar-meta ld-num-val">
+                <span>฿50,000 / ฿360,000</span>
+                <span>14%</span>
+              </div>
+              <div class="ld-controls">
+                <input
+                  type="range"
+                  class="ld-slider"
+                  min="0"
+                  max="360000"
+                  step="1000"
+                  value="50000"
+                  style="--pct: 13.9%"
+                  aria-label="ปรับยอด RMF (บาท)"
+                >
+                <div class="ld-num-wrap">
+                  <span class="ld-num-prefix" aria-hidden="true">฿</span>
+                  <input id="num-rmf" type="number" class="ld-num" min="0" step="1000" value="50000" inputmode="numeric">
+                </div>
+              </div>
+            </div>
+
+            <!-- Row: Pension Insurance (empty state) -->
+            <div class="ld-row" data-id="pension" data-cap="200000" data-state="empty">
+              <div class="ld-row-head">
+                <label class="ld-row-label" for="num-pension">
+                  ประกันชีวิตแบบบำนาญ
+                  <span class="ld-row-hint">ไม่เกิน 15% ของเงินได้ สูงสุด ฿200,000</span>
+                </label>
+                <span class="ld-row-remaining ld-num-val">เหลือ ฿200,000</span>
+              </div>
+              <div class="ld-bar" aria-hidden="true">
+                <div class="ld-bar-fill" style="--pct: 0%"></div>
+              </div>
+              <div class="ld-bar-meta ld-num-val">
+                <span>฿0 / ฿200,000</span>
+                <span>ยังไม่ได้ใช้สิทธิ</span>
+              </div>
+              <div class="ld-controls">
+                <input
+                  type="range"
+                  class="ld-slider"
+                  min="0"
+                  max="200000"
+                  step="1000"
+                  value="0"
+                  style="--pct: 0%"
+                  aria-label="ปรับยอด ประกันชีวิตแบบบำนาญ (บาท)"
+                >
+                <div class="ld-num-wrap">
+                  <span class="ld-num-prefix" aria-hidden="true">฿</span>
+                  <input id="num-pension" type="number" class="ld-num" min="0" step="1000" value="0" inputmode="numeric">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Standalone Row: ThaiESG -->
+        <div class="ld-card">
+          <div class="ld-row" data-id="thaiesg" data-cap="300000">
+            <div class="ld-row-head">
+              <label class="ld-row-label" for="num-thaiesg">
+                ThaiESG
+                <span class="ld-row-hint">กองทุนรวมไทยเพื่อความยั่งยืน · แยกวงเงินจากกลุ่มเกษียณ</span>
+              </label>
+              <span class="ld-row-remaining ld-num-val">เหลือ ฿220,000</span>
+            </div>
+            <div class="ld-bar" aria-hidden="true">
+              <div class="ld-bar-fill" style="--pct: 26.7%"></div>
+            </div>
+            <div class="ld-bar-meta ld-num-val">
+              <span>฿80,000 / ฿300,000</span>
+              <span>27%</span>
+            </div>
+            <div class="ld-controls">
+              <input
+                type="range"
+                class="ld-slider"
+                min="0"
+                max="300000"
+                step="1000"
+                value="80000"
+                style="--pct: 26.7%"
+                aria-label="ปรับยอด ThaiESG (บาท)"
+              >
+              <div class="ld-num-wrap">
+                <span class="ld-num-prefix" aria-hidden="true">฿</span>
+                <input id="num-thaiesg" type="number" class="ld-num" min="0" step="1000" value="80000" inputmode="numeric">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shared-cap Group: Life + Health Insurance -->
+        <div class="ld-card ld-group" data-group="life-health">
+          <div class="ld-group-head">
+            <div class="ld-group-title-row">
+              <h3 class="ld-group-title">ประกันชีวิต + สุขภาพ</h3>
+              <span class="ld-group-cap ld-num-val">รวมไม่เกิน ฿100,000</span>
+            </div>
+            <div class="ld-bar" aria-hidden="true">
+              <div class="ld-bar-fill" style="--pct: 90%"></div>
+            </div>
+            <div class="ld-bar-meta ld-num-val">
+              <span>ใช้แล้ว ฿90,000 / ฿100,000</span>
+              <span>เหลือในกลุ่ม ฿10,000</span>
+            </div>
+          </div>
+
+          <div class="ld-group-rows">
+            <!-- Row: Life Insurance -->
+            <div class="ld-row" data-id="life" data-cap="100000">
+              <div class="ld-row-head">
+                <label class="ld-row-label" for="num-life">
+                  ประกันชีวิตทั่วไป
+                  <span class="ld-row-hint">กรมธรรม์คุ้มครองตั้งแต่ 10 ปีขึ้นไป</span>
+                </label>
+                <span class="ld-row-remaining ld-num-val">เหลือ ฿10,000</span>
+              </div>
+              <div class="ld-bar" aria-hidden="true">
+                <div class="ld-bar-fill" style="--pct: 65%"></div>
+              </div>
+              <div class="ld-bar-meta ld-num-val">
+                <span>฿65,000 / ฿100,000</span>
+                <span>65%</span>
+              </div>
+              <div class="ld-controls">
+                <input
+                  type="range"
+                  class="ld-slider"
+                  min="0"
+                  max="100000"
+                  step="1000"
+                  value="65000"
+                  style="--pct: 65%"
+                  aria-label="ปรับยอด ประกันชีวิตทั่วไป (บาท)"
+                >
+                <div class="ld-num-wrap">
+                  <span class="ld-num-prefix" aria-hidden="true">฿</span>
+                  <input id="num-life" type="number" class="ld-num" min="0" step="1000" value="65000" inputmode="numeric">
+                </div>
+              </div>
+            </div>
+
+            <!-- Row: Health Insurance (capped warning state) -->
+            <div class="ld-row" data-id="health" data-cap="25000" data-state="capped">
+              <div class="ld-row-head">
+                <label class="ld-row-label" for="num-health">
+                  ประกันสุขภาพตนเอง
+                  <span class="ld-row-hint">เพดานเฉพาะรายการ ฿25,000</span>
+                </label>
+                <span class="ld-row-remaining">เกินเพดาน</span>
+              </div>
+              <div class="ld-bar" aria-hidden="true">
+                <div class="ld-bar-fill" style="--pct: 100%"></div>
+              </div>
+              <div class="ld-bar-meta ld-num-val">
+                <span>ใช้สิทธิได้ ฿25,000 / ฿25,000</span>
+                <span>100%</span>
+              </div>
+              <div class="ld-controls">
+                <input
+                  type="range"
+                  class="ld-slider"
+                  min="0"
+                  max="25000"
+                  step="500"
+                  value="25000"
+                  style="--pct: 100%"
+                  aria-label="ปรับยอด ประกันสุขภาพตนเอง (บาท)"
+                >
+                <div class="ld-num-wrap">
+                  <span class="ld-num-prefix" aria-hidden="true">฿</span>
+                  <input id="num-health" type="number" class="ld-num" min="0" step="500" value="30000" inputmode="numeric" aria-describedby="alert-health">
+                </div>
+              </div>
+              <p id="alert-health" class="ld-alert ld-alert--warn ld-num-val" role="status">
+                กรอก ฿30,000 แต่เพดาน ฿25,000 (คิดลดหย่อนให้ตามเพดาน)
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Standalone Row: Home Loan Interest (maxed state) -->
+        <div class="ld-card">
+          <div class="ld-row" data-id="mortgage" data-cap="100000" data-state="maxed">
+            <div class="ld-row-head">
+              <label class="ld-row-label" for="num-mortgage">
+                ดอกเบี้ยสินเชื่อที่อยู่อาศัย
+                <span class="ld-row-hint">ตามที่จ่ายจริง สูงสุด ฿100,000</span>
+              </label>
+              <span class="ld-row-remaining">เต็มสิทธิ</span>
+            </div>
+            <div class="ld-bar" aria-hidden="true">
+              <div class="ld-bar-fill" style="--pct: 100%"></div>
+            </div>
+            <div class="ld-bar-meta ld-num-val">
+              <span>฿100,000 / ฿100,000</span>
+              <span>100%</span>
+            </div>
+            <div class="ld-controls">
+              <input
+                type="range"
+                class="ld-slider"
+                min="0"
+                max="100000"
+                step="1000"
+                value="100000"
+                style="--pct: 100%"
+                aria-label="ปรับยอด ดอกเบี้ยสินเชื่อที่อยู่อาศัย (บาท)"
+              >
+              <div class="ld-num-wrap">
+                <span class="ld-num-prefix" aria-hidden="true">฿</span>
+                <input id="num-mortgage" type="number" class="ld-num" min="0" step="1000" value="100000" inputmode="numeric">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Non-purchasable Family & Statutory Deductions -->
+      <section class="ld-section" aria-labelledby="sec-fixed">
+        <div class="ld-section-head">
+          <h2 id="sec-fixed" class="ld-section-title">ส่วนตัวและครอบครัว</h2>
+          <p class="ld-section-sub ld-num-val">รวม ฿129,000</p>
+        </div>
+
+        <div class="ld-card">
+          <ul class="ld-fixed-list">
+            <li class="ld-fixed-item">
+              <span class="ld-fixed-label">ส่วนตัว</span>
+              <span class="ld-fixed-val ld-num-val">฿60,000</span>
+            </li>
+            <li class="ld-fixed-item" data-state="empty">
+              <span class="ld-fixed-label">คู่สมรส</span>
+              <span class="ld-fixed-val ld-num-val">฿0</span>
+            </li>
+            <li class="ld-fixed-item">
+              <span class="ld-fixed-label">บุตร</span>
+              <span class="ld-fixed-val ld-num-val">฿30,000</span>
+            </li>
+            <li class="ld-fixed-item">
+              <span class="ld-fixed-label">บิดามารดา</span>
+              <span class="ld-fixed-val ld-num-val">฿30,000</span>
+            </li>
+            <li class="ld-fixed-item">
+              <span class="ld-fixed-label">ประกันสังคม</span>
+              <span class="ld-fixed-val ld-num-val">฿9,000</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- Primary Action Bar -->
+    <footer class="ld-footer">
+      <div class="ld-footer-summary">
+        <span class="ld-footer-label">ภาษีที่ต้องจ่ายหลังปรับแผน</span>
+        <span class="ld-footer-tax ld-num-val">฿41,150</span>
+      </div>
+      <button type="button" class="ld-btn-primary">ส่งแผนนี้ให้ AI</button>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      // 1. Light/dark preview toggle (mockup only; real app uses applyDocumentTheme)
+      const root = document.documentElement;
+      const toggle = document.querySelector('.ld-preview-toggle');
+      const isDark = () =>
+        root.dataset.theme === 'dark' ||
+        (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+
+      const syncToggle = () => {
+        const dark = isDark();
+        toggle.textContent = dark ? 'สลับธีมสว่าง' : 'สลับธีมมืด';
+        toggle.setAttribute('aria-pressed', String(dark));
+      };
+      toggle.addEventListener('click', () => {
+        root.dataset.theme = isDark() ? 'light' : 'dark';
+        syncToggle();
+      });
+      syncToggle();
+
+      // 2. Slider <-> number input sync
+      const fmt = new Intl.NumberFormat('th-TH');
+      document.querySelectorAll('.ld-row[data-cap]').forEach((row) => {
+        const cap = Number(row.dataset.cap) || 0;
+        const slider = row.querySelector('.ld-slider');
+        const num = row.querySelector('.ld-num');
+        const barFill = row.querySelector('.ld-bar-fill');
+        if (!slider || !num) return;
+
+        const syncVisual = (rawVal) => {
+          const val = Number.isFinite(rawVal) ? rawVal : 0;
+          const clamped = Math.max(0, Math.min(val, cap));
+          const pct = cap > 0 ? `${Math.round((clamped / cap) * 1000) / 10}%` : '0%';
+          slider.style.setProperty('--pct', pct);
+          if (barFill) barFill.style.setProperty('--pct', pct);
+          if (val < 0) row.dataset.state = 'error';
+          else if (val > cap) row.dataset.state = 'capped';
+          else if (val === cap && cap > 0) row.dataset.state = 'maxed';
+          else if (val === 0) row.dataset.state = 'empty';
+          else delete row.dataset.state;
+        };
+
+        slider.addEventListener('input', () => {
+          num.value = slider.value;
+          syncVisual(Number(slider.value));
+        });
+
+        num.addEventListener('input', () => {
+          const v = Number(num.value);
+          slider.value = String(Math.max(0, Math.min(Number.isFinite(v) ? v : 0, cap)));
+          syncVisual(v);
+        });
+
+        // Keep alert text formatted when user edits the capped health row
+        const alertEl = row.querySelector('.ld-alert');
+        if (alertEl) {
+          const updateAlert = () => {
+            const v = Number(num.value);
+            if (v < 0) {
+              alertEl.className = 'ld-alert ld-alert--error ld-num-val';
+              alertEl.textContent = 'จำนวนเงินต้องไม่ติดลบ';
+              alertEl.hidden = false;
+            } else if (v > cap) {
+              alertEl.className = 'ld-alert ld-alert--warn ld-num-val';
+              alertEl.textContent = `กรอก ฿${fmt.format(v)} แต่เพดาน ฿${fmt.format(cap)} (คิดลดหย่อนให้ตามเพดาน)`;
+              alertEl.hidden = false;
+            } else {
+              alertEl.hidden = true;
+            }
+          };
+          slider.addEventListener('input', updateAlert);
+          num.addEventListener('input', updateAlert);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
